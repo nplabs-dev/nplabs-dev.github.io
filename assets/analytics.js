@@ -44,9 +44,11 @@
     if (loaded) return;
     loaded = true;
     gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    /* The tag sends the first page_view by itself; view() is only for later in-page navigation. */
+    lastView = address();
+    gtag('set', { page_location: lastView });
     gtag('js', new Date());
-    gtag('config', ID, { send_page_view: false, page_location: address(), allow_google_signals: false, allow_ad_personalization_signals: false });
-    view();
+    gtag('config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
     var s = document.createElement('script');
     s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
     document.head.appendChild(s);
